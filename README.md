@@ -2,6 +2,8 @@
 
 A browser game about sorting trash. You drive a garbage truck, open people's bags, find out what each thing really is, and throw it into the right hatch. In the evening the selling station pays you and shows what fooled you.
 
+**[Play it in your browser](https://yilinzhang130.github.io/garbage-collector-simulator/)**
+
 ![The sorting table, with two helpers at work](pictures/sorting.png)
 
 ## What is in the game
@@ -17,9 +19,9 @@ A browser game about sorting trash. You drive a garbage truck, open people's bag
 
 ## Play
 
-Download the project and open `garbage-game/index.html` in a browser. There is nothing to install or build. It works on computers and phones.
+Open the [play link](https://yilinzhang130.github.io/garbage-collector-simulator/) on a computer or a phone. There is nothing to install.
 
-You can also serve it from your own computer:
+To run your own copy, download the project and open `garbage-game/index.html` in a browser, or serve it:
 
 ```bash
 python3 -m http.server 4871 --directory garbage-game
