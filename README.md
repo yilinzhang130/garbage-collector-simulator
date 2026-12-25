@@ -33,7 +33,13 @@ Press **Head start on day 8** to see the later parts of the game right away. You
 
 ## How it is made
 
-Plain HTML, CSS and JavaScript, with no game engine and no libraries. All pictures are drawn in code. The two fonts, Lilita One and Rubik, load from Google Fonts.
+Plain HTML, CSS and JavaScript, with no game engine and no libraries. All pictures are drawn in code. The two fonts, Lilita One and Rubik, are in the project under their own [open licence](garbage-game/fonts/OFL.txt).
+
+The play link uses `index.html` in the main folder: the whole game packed into one page, so it starts quickly on slow connections. After a change in `garbage-game`, pack it again:
+
+```bash
+node pack.js
+```
 
 | File in `garbage-game` | What it holds |
 |---|---|
@@ -57,4 +63,4 @@ The full lists are in [garbage-list.md](garbage-list.md) and [truck-parts.md](tr
 
 ## Licence
 
-[MIT](LICENSE). You may use, change and share it, and even sell your own version, as long as you keep the licence note.
+[MIT](LICENSE), except the two fonts, which keep their own [licence](garbage-game/fonts/OFL.txt). You may use, change and share it, and even sell your own version, as long as you keep the licence note.

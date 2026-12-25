@@ -5,8 +5,9 @@
 <title>Garbage Collector Simulator</title>
 <meta name="claude:search" content="A playable garbage truck sorting game. You open trash bags, check each item, and throw it into the recycle, kitchen, normal or hazard hatch of a yellow truck. The selling station pays you, and you design your truck in the garage. 285 kinds of garbage, clinics, helpers, a second truck, a recycling plant, daily market prices, six stories about the people on your route, and two cities with different rules: Shanghai and San Francisco. Playable in English and Chinese (垃圾分类游戏, 垃圾车模拟器). Like Papers, Please with garbage.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700&display=swap">
 <style>
+@font-face{font-family:Rubik;font-weight:400 700;font-display:swap;src:url(fonts/rubik.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Lilita One";font-weight:400;font-display:swap;src:url(fonts/lilita-one.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* One daytime palette in every theme: the street is always in the morning sun. */
 :root{color-scheme:light;--big:"Lilita One","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",Impact,sans-serif;--ink:#20303a;--soft:#52646e;--paper:#fff8e8;--sun:#ffc62e;--sun2:#e39f12;--teal:#0f6b78;--red:#d5302c;--ok:#1d7d4a;--t1:#ffc62e;--t2:#e39f12}
 *{box-sizing:border-box;min-width:0}
@@ -443,10 +444,12 @@ em.new{font:700 14px Rubik,sans-serif;background:var(--red);color:#fff;border-ra
   .whos{grid-auto-columns:minmax(0,1fr);gap:4px}.whos>div>svg{width:24px;height:24px}.whos .fc,.whos .fc svg{width:34px;height:34px}.dlg .jobs{gap:10px}.dlg .jobs button{width:48px;height:48px}
 }
 @media(prefers-reduced-motion:reduce){.mate u{transition:none}}
+/* The truck you see while the game is still loading. */
+.boot{min-height:100vh;display:grid;grid-template-columns:repeat(3,12px);gap:22px 12px;place-content:center;justify-items:center}.boot svg{grid-column:1/-1;max-width:none}.boot svg g:first-of-type{animation:boot .5s ease-in-out infinite alternate}.boot i{width:12px;height:12px;border-radius:50%;background:#0f6b78;animation:boot2 1.2s infinite}.boot i:nth-of-type(2){animation-delay:.2s}.boot i:nth-of-type(3){animation-delay:.4s}@keyframes boot{to{transform:translateY(-3px)}}@keyframes boot2{0%,60%,100%{opacity:.25}30%{opacity:1}}@media (prefers-reduced-motion:reduce){.boot *{animation:none!important}}
 </style>
 </head>
 <body>
-<main id="app"><div class="card"><h1>Garbage Collector Simulator</h1><p>Loading the truck.</p></div></main>
+<main id="app"><div class="boot" role="img" aria-label="Loading"><svg viewBox="0 0 200 110" width="200" height="110"><ellipse cx="100" cy="100" rx="88" ry="5" fill="#0003"/><g><path d="M22 28q0-10 10-10h90v64H22z" fill="#ffc62e"/><path d="M22 28q0-10 10-10h8l-6 64H22z" fill="#c67d1f"/><path d="M126 34h32q4 0 6 4l16 26v18h-54z" fill="#fff7e6"/><path d="M134 42h22l12 20h-34z" fill="#74c3d0"/><path d="M18 80h166v7H18z" fill="#3b4048"/></g><g fill="#23262b"><circle cx="54" cy="88" r="14"/><circle cx="154" cy="88" r="14"/></g><g fill="#c9ced6"><circle cx="54" cy="88" r="6"/><circle cx="154" cy="88" r="6"/></g></svg><i></i><i></i><i></i></div></main>
 <script src="art.js"></script>
 <script src="art-more.js"></script>
 <script src="art-clinic.js"></script>
@@ -464,7 +467,7 @@ em.new{font:700 14px Rubik,sans-serif;background:var(--red);color:#fff;border-ra
 <script src="guide.js"></script>
 <script src="look.js"></script>
 <script src="lang.js"></script>
-<script src="zh.js"></script>
 <script src="game.js"></script>
+<script src="zh.js"></script>
 </body>
 </html>

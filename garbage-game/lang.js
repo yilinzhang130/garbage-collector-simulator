@@ -41,7 +41,9 @@ const setLang = (l, keep = 1) => {
   LANG = l; if (keep) try { localStorage.setItem(LANG_KEY, l); } catch { }
   document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en'; document.title = tr('Garbage Collector Simulator');
 };
-if (typeof MutationObserver !== 'undefined') new MutationObserver(L => {
+// zh.js comes last in the download, so English players never wait for it. Whatever needs it waits here.
+const whenAll = f => document.readyState === 'loading' ? addEventListener('DOMContentLoaded', f, { once: true }) : f();
+const watchTexts = () => typeof MutationObserver !== 'undefined' && new MutationObserver(L => {
   if (LANG !== 'zh') return;
   for (const m of L) if (m.type === 'childList') m.addedNodes.forEach(swapAll); else if (m.type === 'attributes') swapTips(m.target); else swapText(m.target);
 }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['title', 'aria-label'] });

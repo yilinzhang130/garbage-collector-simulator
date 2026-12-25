@@ -60,7 +60,7 @@ const it = () => G.q[0];
 
 /* ---------- screens ---------- */
 const langPick = () => `<div class="lang" role="group" aria-label="Language">${[['en', 'English'], ['zh', '中文']].map(([k, n]) => `<button data-l="${k}" lang="${k}" aria-pressed="${LANG === k}">${n}</button>`).join('')}</div>`;
-langPick.on = (f = show) => app.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { setLang(b.dataset.l); play('soft'); f(); $(`[data-l=${LANG}]`).focus({ preventScroll: true }); });
+langPick.on = (f = show) => app.querySelectorAll('[data-l]').forEach(b => b.onclick = () => whenAll(() => { setLang(b.dataset.l); play('soft'); f(); $(`[data-l=${LANG}]`).focus({ preventScroll: true }); }));
 function show() {
   held = false; busy = 0; G.scr === 'sort' || (toastT = clearTimeout(toastT));
   const c = PAINTS[G.paint] || PAINTS.sun; document.documentElement.style.setProperty('--t1', c[0]); document.documentElement.style.setProperty('--t2', c[1]);
@@ -733,9 +733,9 @@ const boot = d => {
   if (G.scr === 'sort' || G.scr === 'route') for (const id in G.hand || {}) if (G.hand[id].x) { if (G.hand[id].x.p) pileOf(id).unshift(G.hand[id].x); else G.q.push(G.hand[id].x); G.hand[id] = { w: 400 }; }
   if (G.scr === 'sort' && !it()) G.scr = 'route';
   if (G.scr === 'station' && !(G.last && G.last.boxes) || G.scr === 'exam' && !G.ex || G.scr === 'belt' && !(G.plant && G.plant.belt) || G.scr === 'visit' && !G.tales.eve.length) G.scr = 'garage'; show(); requestAnimationFrame(loop); };
-setLang(LANG, 0);
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => G);
-if (hot?.ready) hot.ready(boot); else boot(hot?.data);
+const begin = () => { setLang(LANG, 0); watchTexts(); if (hot?.ready) hot.ready(boot); else boot(hot?.data); };
+if (LANG === 'zh') whenAll(begin); else begin();
 window.game = { get G() { return G; }, toss, tool, put };
 }
